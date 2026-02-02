@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surprise 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #d16ba5, #ff758c);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+  width: 90%;
+  max-width: 350px;
+  position: relative;
+  z-index: 2;
+}
+
+h1 {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+input {
+  padding: 10px;
+  width: 85%;
+  border-radius: 8px;
+  border: 2px solid #ff758c;
+  outline: none;
+  margin-bottom: 15px;
+  font-size: 16px;
+}
+
+button {
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.primary {
+  padding: 10px 20px;
+  font-size: 16px;
+  background-color: #ff4e78;
+  color: white;
+}
+
+.primary:hover {
+  background-color: #ff2e63;
+}
+
+/* Oui plus gros que Non */
+.yes-btn {
+  padding: 15px 25px;
+  font-size: 20px;
+  background-color: #ff4e78;
+  color: white;
+}
+
+.yes-btn:hover {
+  background-color: #ff2e63;
+}
+
+.no-btn {
+  padding: 10px 15px;
+  font-size: 14px;
+  background-color: #eee;
+  position: absolute;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Cœurs animés */
+.heart {
+  position: absolute;
+  bottom: -20px;
+  font-size: 20px;
+  animation: float 4s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <!-- Étape 1 -->
+  <div id="step1">
+    <h1>Surprise !!! 😊</h1>
+    <input id="nameInput" type="text" placeholder="Ton prénom s'il te plaît 💕">
+    <br>
+    <button class="primary" onclick="goToStep2()">C'est parti !</button>
+  </div>
+
+  <!-- Étape 2 -->
+  <div id="step2" class="hidden">
+    <h1 id="questionText"></h1>
+    <button class="yes-btn" id="yesBtn" onclick="sayYes()">Oui 😍</button>
+    <button class="no-btn" id="noBtn" onmouseover="moveNo()">Non 😏</button>
+    <h2 id="wowText" class="hidden" style="margin-top: 20px; color: #ff2e63;"></h2>
+  </div>
+</div>
+
+<script>
+function goToStep2() {
+  const name = document.getElementById("nameInput").value.trim();
+  if (name === "") {
+    alert("Entre un prénom 😊");
+    return;
+  }
+
+  document.getElementById("step1").classList.add("hidden");
+  document.getElementById("step2").classList.remove("hidden");
+
+  document.getElementById("questionText").innerText =
+    name + ", veux-tu être ma Valentine ? 🥺👉👈";
+
+  const noBtn = document.getElementById("noBtn");
+  noBtn.style.left = "60%";
+  noBtn.style.top = "60%";
+}
+
+function sayYes() {
+  // Masquer complètement la question et les boutons
+  document.getElementById("questionText").style.display = "none";
+  document.getElementById("yesBtn").style.display = "none";
+  document.getElementById("noBtn").style.display = "none";
+
+  // Afficher le texte "Woooowww super 💖💖"
+  const wow = document.getElementById("wowText");
+  wow.innerText = "Woooowww super 💖💖💖💖";
+  wow.classList.remove("hidden");
+
+  // Lancer les cœurs
+  startHearts();
+
+  const gif = document.createElement("img");
+gif.src = "https://media.giphy.com/media/l0MYt5jPR6QX5pnqM/giphy.gif"; // testé, fonctionne
+gif.alt = "Garçon content";
+gif.style.width = "200px";
+gif.style.marginTop = "20px";
+gif.style.borderRadius = "15px";
+document.querySelector(".card").appendChild(gif);
+}
+
+function moveNo() {
+  const noBtn = document.getElementById("noBtn");
+  const x = Math.random() * 200;
+  const y = Math.random() * 120;
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerText = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (18 + Math.random() * 18) + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 4000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
